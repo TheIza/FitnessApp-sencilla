@@ -1,6 +1,10 @@
 package org.insbaixcamp.fitnessapp
 
 import android.os.Bundle
+import android.net.Uri
+import androidx.activity.compose.BackHandler
+import androidx.compose.material3.Surface
+import androidx.compose.ui.graphics.Color
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -73,6 +77,11 @@ fun FitnessApp() {
     var alturaEdit by remember { mutableStateOf(altura.toString()) }
     var objectiuEdit by remember { mutableStateOf(objectiu) }
 
+    var foto by remember { mutableStateOf<Uri?>(null) }
+    var fotoEdit by remember { mutableStateOf<Uri?>(null) }
+
+    BackHandler(enabled = editant) { editant = false }
+
     val items = listOf(BottomNavItem.Training, BottomNavItem.Tracking, BottomNavItem.Profile)
 
     Scaffold(
@@ -116,55 +125,64 @@ fun FitnessApp() {
                 )
             }
             composable(BottomNavItem.Profile.route) {
-                if (editant) {
-                    EditProfileScreen(
-                        nom = nomEdit,
-                        onNomChange = { nomEdit = it },
-                        email = emailEdit,
-                        onEmailChange = { emailEdit = it },
-                        dataNaixament = dataNaixementEdit,
-                        onNaixamentChange = { dataNaixementEdit = it },
-                        genere = genereEdit,
-                        onGenreChange = { genereEdit = it },
-                        onEditar = { editant = false },
-                        pes = pesEdit.toIntOrNull() ?: 0,
-                        onPesChange = { pesEdit = it },
-                        altura = alturaEdit.toIntOrNull() ?: 0,
-                        onAlturaChange = { alturaEdit = it },
-                        objectiu = objectiuEdit,
-                        onObjectiuChange = { objectiuEdit = it },
-                        onGuardar = {
-                            nom = nomEdit
-                            email = emailEdit
-                            dataNaixement = dataNaixementEdit
-                            genere = genereEdit
-                            pes = pesEdit.toIntOrNull() ?: pes
-                            altura = alturaEdit.toIntOrNull() ?: altura
-                            objectiu = objectiuEdit
-                            editant = false
-                        },
-                        onCancelar = { editant = false }
-                    )
-                } else {
-                    ProfileScreen(
-                        nom = nom,
-                        email = email,
-                        dataNaixament = dataNaixement,
-                        generes = genere,
-                        onEditar = {
-                            nomEdit = nom
-                            emailEdit = email
-                            dataNaixementEdit = dataNaixement
-                            genereEdit = genere
-                            pesEdit = pes.toString()
-                            alturaEdit = altura.toString()
-                            objectiuEdit = objectiu
-                            editant = true
-                        },
-                        pes = pes,
-                        altura = altura,
-                        objectiu = objectiu
-                    )
+                FitnessAppTheme(darkTheme = false, dynamicColor = false) {
+                    Surface(modifier = Modifier.fillMaxSize(), color = Color(0xFFFAFAFA)) {
+                        if (editant) {
+                            EditProfileScreen(
+                                nom = nomEdit,
+                                onNomChange = { nomEdit = it },
+                                email = emailEdit,
+                                onEmailChange = { emailEdit = it },
+                                dataNaixament = dataNaixementEdit,
+                                onNaixamentChange = { dataNaixementEdit = it },
+                                genere = genereEdit,
+                                onGenreChange = { genereEdit = it },
+                                onEditar = { editant = false },
+                                pes = pesEdit,
+                                onPesChange = { pesEdit = it },
+                                altura = alturaEdit,
+                                onAlturaChange = { alturaEdit = it },
+                                foto = fotoEdit,
+                                onFotoChange = { fotoEdit = it },
+                                objectiu = objectiuEdit,
+                                onObjectiuChange = { objectiuEdit = it },
+                                onGuardar = {
+                                    nom = nomEdit
+                                    email = emailEdit
+                                    dataNaixement = dataNaixementEdit
+                                    genere = genereEdit
+                                    pes = pesEdit.toIntOrNull() ?: pes
+                                    altura = alturaEdit.toIntOrNull() ?: altura
+                                    foto = fotoEdit
+                                    objectiu = objectiuEdit
+                                    editant = false
+                                },
+                                onCancelar = { editant = false }
+                            )
+                        } else {
+                            ProfileScreen(
+                                nom = nom,
+                                email = email,
+                                dataNaixament = dataNaixement,
+                                generes = genere,
+                                onEditar = {
+                                    fotoEdit = foto
+                                    nomEdit = nom
+                                    emailEdit = email
+                                    dataNaixementEdit = dataNaixement
+                                    genereEdit = genere
+                                    pesEdit = pes.toString()
+                                    alturaEdit = altura.toString()
+                                    objectiuEdit = objectiu
+                                    editant = true
+                                },
+                                pes = pes,
+                                altura = altura,
+                                objectiu = objectiu,
+                                foto = foto
+                            )
+                        }
+                    }
                 }
             }
         }

@@ -1,7 +1,10 @@
 
 package org.insbaixcamp.fitnessapp.ui.screen
 
-import androidx.compose.foundation.Image
+import android.net.Uri
+import coil3.compose.AsyncImage
+import androidx.compose.material3.CardDefaults
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -38,7 +41,8 @@ fun ProfileScreen(
     onEditar: () -> Unit,
     pes: Int,
     altura: Int,
-    objectiu: String
+    objectiu: String,
+    foto: Uri?
 ) {
 
     val anys = try {
@@ -54,8 +58,6 @@ fun ProfileScreen(
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 24.dp, vertical = 16.dp)
     ) {
-
-        // Capçalera
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -75,16 +77,14 @@ fun ProfileScreen(
                 )
             }
         }
-
-        // Foto i informació de l'usuari
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 18.dp, bottom = 22.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Image(
-                painter = painterResource(R.drawable.ic_launcher_foreground),
+            AsyncImage(
+                model = foto ?: R.drawable.ic_launcher_foreground,
                 contentDescription = "Foto de perfil",
                 modifier = Modifier
                     .size(85.dp)
@@ -106,8 +106,6 @@ fun ProfileScreen(
         }
 
         HorizontalDivider()
-
-        // Dades personals
         Text(
             text = "Les meves dades",
             modifier = Modifier.padding(top = 22.dp, bottom = 12.dp),
@@ -150,8 +148,6 @@ fun ProfileScreen(
                 modifier = Modifier.weight(1f)
             )
         }
-
-        // Objectiu
         Text(
             text = "El meu objectiu",
             modifier = Modifier.padding(top = 24.dp, bottom = 12.dp),
@@ -161,6 +157,7 @@ fun ProfileScreen(
 
         Card(
             modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = Color(0xFFE4E2EB)),
             shape = RoundedCornerShape(12.dp)
         ) {
             Text(
@@ -184,6 +181,7 @@ fun DadaPerfil(
 ) {
     Card(
         modifier = modifier,
+        colors = CardDefaults.cardColors(containerColor = Color(0xFFE4E2EB)),
         shape = RoundedCornerShape(12.dp)
     ) {
         Column(

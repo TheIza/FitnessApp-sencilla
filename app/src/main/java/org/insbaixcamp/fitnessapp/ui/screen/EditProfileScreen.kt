@@ -4,7 +4,12 @@ package org.insbaixcamp.fitnessapp.ui.screen
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.foundation.layout.imePadding
+import coil3.compose.AsyncImage
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -49,36 +54,32 @@ fun EditProfileScreen(
     genere: String,
     onGenreChange: (String) -> Unit,
     onEditar: () -> Unit,
-    pes: Int,
+    pes: String,
     onPesChange: (String) -> Unit,
-    altura: Int,
+    altura: String,
     onAlturaChange: (String) -> Unit,
+    foto: Uri?,
+    onFotoChange: (Uri?) -> Unit,
     objectiu: String,
     onObjectiuChange: (String) -> Unit,
     onGuardar: () -> Unit,
     onCancelar: () -> Unit
 ) {
 
-    var img by remember {
-        mutableStateOf(R.drawable.ic_launcher_foreground)
-    }
-
-    var fotoSeleccionada by remember {
-        mutableStateOf<Uri?>(null)
-    }
-
     val selectorImagen = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
     ) { uri ->
         if (uri != null) {
-            fotoSeleccionada = uri
+            onFotoChange(uri)
         }
     }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 10.dp)
+            .imePadding()
+            .verticalScroll(rememberScrollState())
+            .padding(start = 16.dp, end = 16.dp, bottom = 24.dp)
     ) {
 
         Row(
@@ -121,8 +122,8 @@ fun EditProfileScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
 
-            Image(
-                painter = painterResource(img),
+            AsyncImage(
+                model = foto ?: R.drawable.ic_launcher_foreground,
                 contentDescription = "Foto de perfil",
                 modifier = Modifier
                     .size(90.dp)
@@ -158,8 +159,7 @@ fun EditProfileScreen(
 
                 Button(
                     onClick = {
-                        img = R.drawable.ic_launcher_foreground
-                        fotoSeleccionada = null
+                        onFotoChange(null)
                     },
                     modifier = Modifier
                         .width(200.dp)
@@ -210,7 +210,13 @@ fun EditProfileScreen(
             )
 
             var birthDate by remember {
-                mutableStateOf<Long?>(null)
+                mutableStateOf(
+                    runCatching {
+                        java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale.getDefault())
+                            .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }
+                            .parse(dataNaixament)?.time
+                    }.getOrNull()
+                )
             }
 
             OutlinedDatePickerField(
@@ -224,6 +230,7 @@ fun EditProfileScreen(
                         java.util.Locale.getDefault()
                     )
 
+                    formatter.timeZone = java.util.TimeZone.getTimeZone("UTC")
                     val fechaString = formatter.format(
                         java.util.Date(millis)
                     )
@@ -263,10 +270,11 @@ fun EditProfileScreen(
             ) {
 
                 OutlinedTextField(
-                    value = altura.toString(),
+                    value = altura,
                     onValueChange = { nuevaAltura ->
-                        onAlturaChange(nuevaAltura)
+                        if (nuevaAltura.all { it.isDigit() } && nuevaAltura.length <= 3) onAlturaChange(nuevaAltura)
                     },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     label = { Text("Altura (cm)") },
                     modifier = Modifier
                         .weight(1f)
@@ -274,10 +282,11 @@ fun EditProfileScreen(
                 )
 
                 OutlinedTextField(
-                    value = pes.toString(),
+                    value = pes,
                     onValueChange = { nuevoPeso ->
-                        onPesChange(nuevoPeso)
+                        if (nuevoPeso.all { it.isDigit() } && nuevoPeso.length <= 3) onPesChange(nuevoPeso)
                     },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     label = { Text("Pes (kg)") },
                     modifier = Modifier
                         .weight(1f)
@@ -301,7 +310,7 @@ fun EditProfileScreen(
                     label = "Objectiu",
                     opcions = listOf(
                         "Guanyar massa muscular",
-                        "Perdere grasa",
+                        "Perdre greix",
                         "Mantenir pes"
                     ),
                     valorSeleccionat = objectiu,
@@ -327,7 +336,7 @@ fun EditProfileScreen(
                         containerColor = Color(0xFFE5F2EC),
                         contentColor = Color(0xFF348F70)
                     ),
-                    modifier = Modifier.width(150.dp)
+                    modifier = Modifier.weight(1f).padding(horizontal = 8.dp)
                 ) {
                     Text("Guardar canvis")
                 }
@@ -338,7 +347,7 @@ fun EditProfileScreen(
                         containerColor = Color(0xFFFCEBEC),
                         contentColor = Color(0xFFE53935)
                     ),
-                    modifier = Modifier.width(150.dp)
+                    modifier = Modifier.weight(1f).padding(horizontal = 8.dp)
                 ) {
                     Text("Cancel·lar")
                 }
