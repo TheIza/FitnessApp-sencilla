@@ -64,6 +64,15 @@ fun FitnessApp() {
     var altura by remember { mutableIntStateOf(0) }
     var pesObjectiu by remember { mutableStateOf(55.0) }
 
+    var objectiu by remember { mutableStateOf("Mantenir pes") }
+    var nomEdit by remember { mutableStateOf(nom) }
+    var emailEdit by remember { mutableStateOf(email) }
+    var dataNaixementEdit by remember { mutableStateOf(dataNaixement) }
+    var genereEdit by remember { mutableStateOf(genere) }
+    var pesEdit by remember { mutableStateOf(pes.toString()) }
+    var alturaEdit by remember { mutableStateOf(altura.toString()) }
+    var objectiuEdit by remember { mutableStateOf(objectiu) }
+
     val items = listOf(BottomNavItem.Training, BottomNavItem.Tracking, BottomNavItem.Profile)
 
     Scaffold(
@@ -109,19 +118,32 @@ fun FitnessApp() {
             composable(BottomNavItem.Profile.route) {
                 if (editant) {
                     EditProfileScreen(
-                        nom = nom,
-                        onNomChange = { nom = it },
-                        email = email,
-                        onEmailChange = { email = it },
-                        dataNaixament = dataNaixement,
-                        onNaixamentChange = { dataNaixement = it },
-                        genere = genere,
-                        onGenreChange = { genere = it },
+                        nom = nomEdit,
+                        onNomChange = { nomEdit = it },
+                        email = emailEdit,
+                        onEmailChange = { emailEdit = it },
+                        dataNaixament = dataNaixementEdit,
+                        onNaixamentChange = { dataNaixementEdit = it },
+                        genere = genereEdit,
+                        onGenreChange = { genereEdit = it },
                         onEditar = { editant = false },
-                        pes = pes,
-                        onPesChange = { pes = it.toIntOrNull() ?: 0 },
-                        altura = altura,
-                        onAlturaChange = { altura = it.toIntOrNull() ?: 0 }
+                        pes = pesEdit.toIntOrNull() ?: 0,
+                        onPesChange = { pesEdit = it },
+                        altura = alturaEdit.toIntOrNull() ?: 0,
+                        onAlturaChange = { alturaEdit = it },
+                        objectiu = objectiuEdit,
+                        onObjectiuChange = { objectiuEdit = it },
+                        onGuardar = {
+                            nom = nomEdit
+                            email = emailEdit
+                            dataNaixement = dataNaixementEdit
+                            genere = genereEdit
+                            pes = pesEdit.toIntOrNull() ?: pes
+                            altura = alturaEdit.toIntOrNull() ?: altura
+                            objectiu = objectiuEdit
+                            editant = false
+                        },
+                        onCancelar = { editant = false }
                     )
                 } else {
                     ProfileScreen(
@@ -129,9 +151,19 @@ fun FitnessApp() {
                         email = email,
                         dataNaixament = dataNaixement,
                         generes = genere,
-                        onEditar = { editant = true },
+                        onEditar = {
+                            nomEdit = nom
+                            emailEdit = email
+                            dataNaixementEdit = dataNaixement
+                            genereEdit = genere
+                            pesEdit = pes.toString()
+                            alturaEdit = altura.toString()
+                            objectiuEdit = objectiu
+                            editant = true
+                        },
                         pes = pes,
-                        altura = altura
+                        altura = altura,
+                        objectiu = objectiu
                     )
                 }
             }
