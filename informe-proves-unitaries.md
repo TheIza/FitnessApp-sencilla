@@ -35,7 +35,8 @@ El tercer paràmetre d'assertEquals és la tolerància: la diferència màxima a
 
 No cal un emulador perquè aquestes proves executen una funció Kotlin a la JVM de l'ordinador, sense utilitzar components d'Android.
 
-![Resultat inicial](evidencies-proves-unitaries/01-inicial.png)
+<img width="1556" height="737" alt="image" src="https://github.com/user-attachments/assets/7f370bb0-bc1a-473f-b072-1cc6fe414151" />
+
 
 ## Activitat 2. Ampliació
 
@@ -69,7 +70,8 @@ Algunes proves continuen passant perquè el resultat ja és enter, com 20.0 o 10
 
 Després de restaurar la fórmula: 13 proves executades, 13 correctes i 0 fallides. El defecte temporal no es conserva al codi final.
 
-![Proves amb el defecte temporal](evidencies-proves-unitaries/03-regressio.png)
+<img width="1558" height="452" alt="image" src="https://github.com/user-attachments/assets/e4eb260d-c9f1-4d0f-b893-d8fd7effa332" />
+
 
 ## Activitat 4. Valors no finits
 
@@ -88,7 +90,8 @@ Refactor: s'ha mantingut la funció simple, amb una única validació inicial i 
 
 Comprovar només `pes < 0` no és suficient: NaN no és menor que zero i l'infinit positiu tampoc. isFinite rebutja aquests valors.
 
-![Resultat abans de validar els valors no finits](evidencies-proves-unitaries/05-red.png)
+<img width="1563" height="646" alt="image" src="https://github.com/user-attachments/assets/df3fb9d8-1813-49fb-8a06-ca30d01f63fb" />
+
 
 ## Resultat final
 
@@ -108,6 +111,7 @@ Execució des del terminal:
 .\gradlew.bat :app:testDebugUnitTest
 ```
 
-![Execució final correcta](evidencies-proves-unitaries/06-final.png)
+<img width="732" height="452" alt="image" src="https://github.com/user-attachments/assets/320d257d-d0e4-43b7-8655-4a366dbfd39d" />
+
 
 Limitació: aquestes proves només comproven la calculadora de l'IMC. No comproven les pantalles, el registre de pes ni la connexió amb l'API.
