@@ -1,9 +1,6 @@
-name: FitnessApp CI
+name: android.yml
 
-on:
-  push:
-  pull_request:
-  workflow_dispatch:
+on: push
 
 permissions:
   contents: read
