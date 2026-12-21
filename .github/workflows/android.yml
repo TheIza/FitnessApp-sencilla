@@ -19,6 +19,8 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+            - uses: android-actions/setup-android@v3
+
       - run: sdkmanager "platforms;android-37"
 
       - run: chmod +x gradlew
@@ -37,6 +39,8 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+            - uses: android-actions/setup-android@v3
+
       - run: sdkmanager "platforms;android-37"
 
       - run: chmod +x gradlew
@@ -50,7 +54,7 @@ jobs:
             cat app/build/reports/lint-results-debug.txt
           fi
 
-      - uses: actions/upload-artifact@v4
+            - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: lint-report
@@ -68,6 +72,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+
+            - uses: android-actions/setup-android@v3
 
       - run: sdkmanager "platforms;android-37"
 
