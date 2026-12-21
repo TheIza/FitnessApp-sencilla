@@ -15,7 +15,7 @@ jobs:
           java-version: '17'
 
       - uses: android-actions/setup-android@v4.0.2
-      - run: sdkmanager "platforms;android-37"
+      - run: sdkmanager "platforms;android-37.0"
       - run: bash gradlew testDebugUnitTest
 
   lint:
@@ -30,7 +30,7 @@ jobs:
           java-version: '17'
 
       - uses: android-actions/setup-android@v4.0.2
-      - run: sdkmanager "platforms;android-37"
+      - run: sdkmanager "platforms;android-37.0"
       - run: bash gradlew lintDebug
 
   integration-tests:
@@ -46,7 +46,7 @@ jobs:
           java-version: '17'
 
       - uses: android-actions/setup-android@v4.0.2
-      - run: sdkmanager "platforms;android-37"
+      - run: sdkmanager "platforms;android-37.0"
 
       - name: Enable KVM
         run: |
@@ -73,7 +73,7 @@ jobs:
           java-version: '17'
 
       - uses: android-actions/setup-android@v4.0.2
-      - run: sdkmanager "platforms;android-37"
+      - run: sdkmanager "platforms;android-37.0"
       - run: bash gradlew assembleDebug
 
       - uses: actions/upload-artifact@v6
