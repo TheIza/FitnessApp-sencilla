@@ -6,8 +6,10 @@ plugins {
 android {
     namespace = "org.insbaixcamp.fitnessapp"
     compileSdk {
-        version = release(37)
+    version = release(37) {
+        minorApiLevel = 0
     }
+}
 
     defaultConfig {
         applicationId = "org.insbaixcamp.fitnessapp"
